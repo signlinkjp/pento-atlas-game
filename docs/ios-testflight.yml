@@ -1,0 +1,372 @@
+# PENTO ATLAS iOS TestFlight（Build 1）
+# ============================================================
+# PENTO ATLAS v1.0.0（Build 1）を TestFlight へ配信するワークフロー。
+# リポジトリ: https://github.com/signlinkjp/pento-atlas-game
+#
+# 置き場所:
+#   .github/workflows/ios-testflight.yml
+#
+# ★ GitHub 連携の権限では .github/workflows/ へ直接 push できないため、
+#   このファイル（docs/ios-testflight.yml）の中身をそのままコピーして
+#   GitHub の画面で .github/workflows/ios-testflight.yml を作成してください。
+#   1行目は必ず「# 」で始まる YAML コメントのままにしてください。
+#
+# 使い方:
+#   Actions →「PENTO ATLAS iOS TestFlight」→ Run workflow
+#     - confirm_bundle_id に `jp.signlink.PentoAtlas`
+#     - upload_to_testflight は true（TestFlight へ配信）
+#
+# ★ ビルド番号はこのファイルに書きません。
+#   ios/PentoAtlas.xcodeproj/project.pbxproj の
+#   CURRENT_PROJECT_VERSION / MARKETING_VERSION を読み取って使います。
+#   番号を上げるときは project.pbxproj（Debug / Release 両方）を直してください。
+#
+# 必要な Secrets（既存リポジトリと同じ値）:
+#   APPLE_TEAM_ID                   … TGBNH8WJV6（未設定でも既定値で動きます）
+#   APPSTORE_CONNECT_KEY_ID         … App Store Connect API キーの Key ID
+#   APPSTORE_CONNECT_ISSUER_ID      … Issuer ID
+#   APPSTORE_CONNECT_PRIVATE_KEY    … AuthKey_*.p8 の中身
+# ============================================================
+
+name: PENTO ATLAS iOS TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_bundle_id:
+        description: "確認のため bundle ID を入力: jp.signlink.PentoAtlas"
+        required: true
+        type: string
+        default: "jp.signlink.PentoAtlas"
+      upload_to_testflight:
+        description: "TestFlight へアップロードする（false = 署名済みIPAの作成まで）"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pento-atlas-ios-testflight
+  cancel-in-progress: false
+
+env:
+  BUNDLE_ID: jp.signlink.PentoAtlas
+  APP_NAME: PENTO ATLAS
+  PBXPROJ: ios/PentoAtlas.xcodeproj/project.pbxproj
+  XCODEPROJ: ios/PentoAtlas.xcodeproj
+  SCHEME: PentoAtlas
+
+jobs:
+  preflight:
+    name: Source preflight（内容・9言語・購入ゲート・iOSの契約）
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Confirm run intent
+        env:
+          CONFIRM: ${{ inputs.confirm_bundle_id }}
+        run: |
+          set -euo pipefail
+          test "$CONFIRM" = "$BUNDLE_ID" || { echo "::error::confirm_bundle_id が $BUNDLE_ID と一致しません"; exit 1; }
+
+      - name: Read the build number and the Apple contract from the iOS project
+        run: |
+          set -euo pipefail
+          BUILD_NUMBER=$(grep -m1 -E 'CURRENT_PROJECT_VERSION = [0-9]+;' "$PBXPROJ" | sed -E 's/.*CURRENT_PROJECT_VERSION = ([0-9]+);.*/\1/')
+          MARKETING_VERSION=$(grep -m1 -E 'MARKETING_VERSION = [0-9.]+;' "$PBXPROJ" | sed -E 's/.*MARKETING_VERSION = ([0-9.]+);.*/\1/')
+          test -n "$BUILD_NUMBER" || { echo "::error::pbxproj に CURRENT_PROJECT_VERSION がありません"; exit 1; }
+          test -n "$MARKETING_VERSION" || { echo "::error::pbxproj に MARKETING_VERSION がありません"; exit 1; }
+          test "$(grep -c "PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;" "$PBXPROJ")" = "2" \
+            || { echo "::error::pbxproj の PRODUCT_BUNDLE_IDENTIFIER が $BUNDLE_ID ではありません"; exit 1; }
+          test "$(grep -c 'DEVELOPMENT_TEAM = TGBNH8WJV6;' "$PBXPROJ")" = "2" \
+            || { echo "::error::pbxproj の DEVELOPMENT_TEAM が TGBNH8WJV6 ではありません"; exit 1; }
+          test "$(grep -c 'CODE_SIGN_STYLE = Automatic;' "$PBXPROJ")" = "2" \
+            || { echo "::error::pbxproj が自動署名（CODE_SIGN_STYLE = Automatic）ではありません"; exit 1; }
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+          echo "MARKETING_VERSION=$MARKETING_VERSION" >> "$GITHUB_ENV"
+          echo "ビルド番号: $BUILD_NUMBER / 表示バージョン: $MARKETING_VERSION / Bundle ID: $BUNDLE_ID"
+
+      - name: Guard that no signing material is committed
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -qiE '(^|/)(AuthKey|.*\.p8|.*\.p12|.*\.mobileprovision|.*\.cer|.*\.provisionprofile)$'; then
+            echo "::error::署名素材（.p8 / .p12 / .mobileprovision など）がリポジトリに入っています"
+            git ls-files | grep -iE '(^|/)(AuthKey|.*\.p8|.*\.p12|.*\.mobileprovision|.*\.cer|.*\.provisionprofile)$'
+            exit 1
+          fi
+          echo "署名素材の混入なし"
+
+      - name: Install the test dependencies
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pillow playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Resolve the Chromium path the tests launch
+        run: |
+          set -euo pipefail
+          CHROMIUM_PATH=$(python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              print(pw.chromium.executable_path)
+          PY
+          )
+          test -x "$CHROMIUM_PATH" || { echo "::error::Chromium が見つかりません: $CHROMIUM_PATH"; exit 1; }
+          echo "CHROMIUM_PATH=$CHROMIUM_PATH" >> "$GITHUB_ENV"
+          echo "Chromium: $CHROMIUM_PATH"
+
+      - name: Run the full source preflight (content gate + 8 Chromium suites)
+        run: python3 preflight_testflight.py --browser
+
+      - name: Guard the iOS contract (Info.plist, icon, asset catalog, pbxproj, Web parity)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import plistlib
+          from pathlib import Path
+          from PIL import Image
+
+          info = plistlib.loads(Path('ios/PentoAtlas/Info.plist').read_bytes())
+          assert info['CFBundleDisplayName'] == 'PENTO ATLAS', info['CFBundleDisplayName']
+          assert info['CFBundleIdentifier'] == '$(PRODUCT_BUNDLE_IDENTIFIER)'
+          assert info['CFBundleShortVersionString'] == '$(MARKETING_VERSION)'
+          assert info['CFBundleVersion'] == '$(CURRENT_PROJECT_VERSION)'
+          assert info['ITSAppUsesNonExemptEncryption'] is False
+          assert info['UISupportedInterfaceOrientations'] == ['UIInterfaceOrientationPortrait']
+          assert info['UIRequiresFullScreen'] is True
+
+          icon_path = Path('ios/PentoAtlas/Assets.xcassets/AppIcon.appiconset/AppIcon.png')
+          icon = Image.open(icon_path)
+          assert icon.size == (1024, 1024), icon.size
+          assert icon.mode == 'RGB', icon.mode
+          assert 'A' not in icon.getbands() and icon.info.get('transparency') is None
+
+          catalog = json.loads(Path('ios/PentoAtlas/Assets.xcassets/AppIcon.appiconset/Contents.json').read_text())
+          assert catalog['images'] == [{'filename': 'AppIcon.png', 'idiom': 'universal', 'platform': 'ios', 'size': '1024x1024'}], catalog
+
+          pbx = Path('ios/PentoAtlas.xcodeproj/project.pbxproj').read_text()
+          assert pbx.count('DEVELOPMENT_TEAM = TGBNH8WJV6;') == 2
+          assert pbx.count('CODE_SIGN_STYLE = Automatic;') == 2
+          assert pbx.count('PRODUCT_BUNDLE_IDENTIFIER = jp.signlink.PentoAtlas;') == 2
+          assert pbx.count('INFOPLIST_FILE = "PentoAtlas/Info.plist";') == 2
+          assert pbx.count('GENERATE_INFOPLIST_FILE = NO;') == 2
+
+          for name in ['index.html', 'data-expanded.js', 'knowledge.js', 'locales.js', 'heritage.js']:
+              root = Path(name).read_bytes()
+              native = (Path('ios/PentoAtlas/Web') / name).read_bytes()
+              assert root == native, 'iOS Web とルートの ' + name + ' が不一致'
+              print('parity OK:', name, len(root), hashlib.sha256(root).hexdigest()[:12])
+          print('iOS contract OK: PENTO ATLAS / jp.signlink.PentoAtlas / Info.plist / 1024px icon / Web parity')
+          PY
+
+  testflight:
+    name: Xcode で署名 → IPA → TestFlight
+    needs: preflight
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID || 'TGBNH8WJV6' }}
+      ASC_KEY_ID: ${{ secrets.ASC_ADMIN_AB_KEY_ID || secrets.APPSTORE_CONNECT_KEY_ID || secrets.ASC_API_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ADMIN_AB_ISSUER_ID || secrets.APPSTORE_CONNECT_ISSUER_ID || secrets.ASC_API_ISSUER_ID }}
+      ASC_PRIVATE_KEY: ${{ secrets.ASC_ADMIN_AB_KEY_P8_BASE64 || secrets.APPSTORE_CONNECT_PRIVATE_KEY || secrets.ASC_API_KEY_P8 }}
+      UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_to_testflight || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the build number and the Apple contract from the iOS project
+        run: |
+          set -euo pipefail
+          BUILD_NUMBER=$(grep -m1 -E 'CURRENT_PROJECT_VERSION = [0-9]+;' "$PBXPROJ" | sed -E 's/.*CURRENT_PROJECT_VERSION = ([0-9]+);.*/\1/')
+          MARKETING_VERSION=$(grep -m1 -E 'MARKETING_VERSION = [0-9.]+;' "$PBXPROJ" | sed -E 's/.*MARKETING_VERSION = ([0-9.]+);.*/\1/')
+          test -n "$BUILD_NUMBER"
+          test -n "$MARKETING_VERSION"
+          test "$(grep -c "PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;" "$PBXPROJ")" = "2"
+          test "$(grep -c 'DEVELOPMENT_TEAM = TGBNH8WJV6;' "$PBXPROJ")" = "2"
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+          echo "MARKETING_VERSION=$MARKETING_VERSION" >> "$GITHUB_ENV"
+
+      - name: Verify the Apple secret contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$TEAM_ID" || { echo "::error::APPLE_TEAM_ID が未設定です"; exit 1; }
+          test "$TEAM_ID" = "TGBNH8WJV6" || { echo "::error::APPLE_TEAM_ID が TGBNH8WJV6 ではありません"; exit 1; }
+          test -n "$ASC_KEY_ID" || { echo "::error::APPSTORE_CONNECT_KEY_ID が未設定です"; exit 1; }
+          test -n "$ASC_ISSUER_ID" || { echo "::error::APPSTORE_CONNECT_ISSUER_ID が未設定です"; exit 1; }
+          test -n "$ASC_PRIVATE_KEY" || { echo "::error::APPSTORE_CONNECT_PRIVATE_KEY が未設定です"; exit 1; }
+          echo "Secrets present."
+
+      - name: Xcode environment
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Write the App Store Connect key
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUTH_KEY_PATH="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          export AUTH_KEY_PATH
+          python3 - <<'PY'
+          import base64, os
+          from pathlib import Path
+          value = os.environ["ASC_PRIVATE_KEY"]
+          value = value.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").strip()
+          if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+              value = value[1:-1].strip()
+          if "\\n" in value and "\n" not in value:
+              value = value.replace("\\n", "\n")
+          if "-----BEGIN" not in value:
+              try:
+                  decoded = base64.b64decode("".join(value.split()), validate=True).decode("utf-8")
+                  if "-----BEGIN" in decoded:
+                      value = decoded.strip()
+              except Exception:
+                  pass
+          Path(os.environ["AUTH_KEY_PATH"]).write_text(value + "\n", encoding="utf-8")
+          PY
+          chmod 600 "$AUTH_KEY_PATH"
+          if ! openssl pkey -in "$AUTH_KEY_PATH" -noout >/dev/null 2>&1; then
+            echo "::error::ASC_PRIVATE_KEY が正しい .p8（PEM秘密鍵）ではありません。AuthKey_*.p8 の中身を丸ごとコピーしてください。"
+            exit 1
+          fi
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          cp "$AUTH_KEY_PATH" "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          echo "AUTH_KEY_PATH=$AUTH_KEY_PATH" >> "$GITHUB_ENV"
+
+      - name: Verify the shipped resources before signing
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f ios/PentoAtlas/Web/index.html
+          test -f ios/PentoAtlas/Web/data-expanded.js
+          test -f ios/PentoAtlas/Info.plist
+          test -f ios/PentoAtlas/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          test -f ios/PentoAtlas.xcodeproj/xcshareddata/xcschemes/PentoAtlas.xcscheme
+          python3 -c "import plistlib; p=plistlib.load(open('ios/PentoAtlas/Info.plist','rb')); assert p['ITSAppUsesNonExemptEncryption'] is False"
+          echo "iOS resources OK"
+
+      - name: Archive (automatic signing with the App Store Connect key)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/release
+          set -o pipefail
+          xcodebuild \
+            -project "$XCODEPROJ" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -archivePath "$PWD/build/release/PentoAtlas.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$AUTH_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            MARKETING_VERSION="$MARKETING_VERSION" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            clean archive | tee build/release/archive.log
+
+      - name: Prove the archived app carries the confirmed identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="$PWD/build/release/PentoAtlas.xcarchive/Products/Applications/PentoAtlas.app"
+          test -d "$APP"
+          test -f "$APP/PentoAtlas"
+          ACTUAL_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
+          ACTUAL_VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
+          ACTUAL_BUILD=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")
+          ACTUAL_NAME=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$APP/Info.plist")
+          ENCRYPTION=$(/usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$APP/Info.plist")
+          test "$ACTUAL_ID" = "$BUNDLE_ID" || { echo "::error::bundle id $ACTUAL_ID != $BUNDLE_ID"; exit 1; }
+          test "$ACTUAL_VERSION" = "$MARKETING_VERSION" || { echo "::error::version $ACTUAL_VERSION != $MARKETING_VERSION"; exit 1; }
+          test "$ACTUAL_BUILD" = "$BUILD_NUMBER" || { echo "::error::build $ACTUAL_BUILD != $BUILD_NUMBER"; exit 1; }
+          test "$ACTUAL_NAME" = "$APP_NAME" || { echo "::error::display name $ACTUAL_NAME != $APP_NAME"; exit 1; }
+          test "$ENCRYPTION" = "false" || { echo "::error::ITSAppUsesNonExemptEncryption が false ではありません"; exit 1; }
+          test -f "$APP/Web/index.html"
+          test -f "$APP/Web/data-expanded.js"
+          test -f "$APP/Assets.car"
+          echo "identity OK: $ACTUAL_ID / $ACTUAL_VERSION ($ACTUAL_BUILD) / $ACTUAL_NAME"
+
+      - name: Export App Store Connect IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>teamID</key>
+            <string>$TEAM_ID</string>
+            <key>signingStyle</key>
+            <string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key>
+            <false/>
+            <key>uploadSymbols</key>
+            <true/>
+          </dict>
+          </plist>
+          PLIST
+          set -o pipefail
+          xcodebuild \
+            -exportArchive \
+            -archivePath "$PWD/build/release/PentoAtlas.xcarchive" \
+            -exportPath "$PWD/build/release/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$AUTH_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            | tee build/release/export.log
+          IPA_PATH=$(find "$PWD/build/release/export" -maxdepth 1 -name "*.ipa" -print -quit)
+          test -n "$IPA_PATH"
+          echo "IPA_PATH=$IPA_PATH" >> "$GITHUB_ENV"
+          shasum -a 256 "$IPA_PATH" | tee build/release/IPA_SHA256.txt
+
+      - name: Validate the IPA with App Store Connect
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun altool --validate-app -f "$IPA_PATH" -t ios \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" \
+            --output-format json | tee build/release/altool-validate.json
+
+      - name: Upload to TestFlight
+        if: ${{ env.UPLOAD == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun altool --upload-app -f "$IPA_PATH" -t ios \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" \
+            --output-format json | tee build/release/altool-upload.json
+
+      - name: Keep the build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pento-atlas-testflight-build1-evidence
+          path: |
+            build/release/*.log
+            build/release/*.json
+            build/release/IPA_SHA256.txt
+          if-no-files-found: warn
+          retention-days: 30

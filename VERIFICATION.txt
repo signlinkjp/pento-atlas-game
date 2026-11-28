@@ -1,0 +1,11 @@
+PENTO ATLAS v0.18.0 — Internal beta content validation
+PASS 195 countries, 975 flag boards, 780 flag knowledge cards; 148 old countries and their 740 boards/592 cards preserved byte-equivalent as parsed records.
+PASS 975 unique pentomino reference layouts (675 old + 300 prepared); each exact coverage, 5 cells per piece, no overlap and no axial-reflection duplicates.
+PASS 1,986 normal/classic reference solutions (1,950 flag + 36 heritage); 195 distinct MASTER reference signatures and reflection deduplication; 195-country medal thresholds, pagination, FREE/PRO gate, save compatibility, time attack record handling, heritage progress.
+PASS 60 additional source flags decoded/drawn in Chromium (13 prior SVG + 47 rendered worldflags); visual montage of 47 reviewed for obvious rendering defects; not authoritative design certification. Four new complex flag stages completed using hint control. AF historical context visible.
+PASS 9 UI languages x 3 screen widths XL (selected screens); it/pt-BR 13 screens x 3 widths, literal UI key coverage. Knowledge body still Japanese/English.
+PASS mock purchase/restore/cancel/pending/revoke bridge, no production preview override, local game deletion independent of entitlement.
+PASS guided artwork and CSS sharing, classic monochrome/no hint, browser regression no external HTTP requests or JS errors (mock storage), iOS resource copies and source asset SHA256.
+PASS Swift frontend syntax parse only; no Apple SDK build or signing.
+PASS offline content preflight. No GitHub Actions, signing or uploads performed.
+LIMITATIONS: actual iOS SDK compilation, signing, App Store Connect registration, TestFlight purchase/restore and device storage, haptics, sound, gesture and performance tests not performed. Official current flag artwork and ratios, usage rules and educational data need editorial verification. 43 UI languages, actual photographs and country scenery not complete. Public URLs not published; drafts included. Not approved for production release.

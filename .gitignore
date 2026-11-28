@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+build/
+build-unsigned/
+*.xcarchive
+*.ipa
+*.dSYM
+.DS_Store

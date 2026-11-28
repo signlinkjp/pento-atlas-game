@@ -1,0 +1,550 @@
+[
+  {
+    "code": "AO",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/ao.svg",
+    "whitespace_normalized_source_fnv1a32": "5bf4757f",
+    "local_sha256": "4a01b9dce7097fbe736d04000053dd48d5655151404987c408ee7391cd4fc51c"
+  },
+  {
+    "code": "BR",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/br.svg",
+    "whitespace_normalized_source_fnv1a32": "7a89405a",
+    "local_sha256": "376f77d0ab9053a798624a0cf8dc2f3ddf429fc78d261a514806df165c9aa9b8"
+  },
+  {
+    "code": "BY",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/by.svg",
+    "whitespace_normalized_source_fnv1a32": "9b582de7",
+    "local_sha256": "91f2d7b5422f825494afcdf63408f7e2386f6d8e62d6242b7378eb55854388a9"
+  },
+  {
+    "code": "ET",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/et.svg",
+    "whitespace_normalized_source_fnv1a32": "efa4cad",
+    "local_sha256": "ec900b60fc379fc1250f283d115fea1edbf330c7381cdbcfc6d1da3f01a38391"
+  },
+  {
+    "code": "GD",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/gd.svg",
+    "whitespace_normalized_source_fnv1a32": "ed05f2b2",
+    "local_sha256": "7ff94185b38ddffa294727ac3600fb10164b9d188ddafd096e95c3e05fe4a8ba"
+  },
+  {
+    "code": "IQ",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/iq.svg",
+    "whitespace_normalized_source_fnv1a32": "fc6b6042",
+    "local_sha256": "d3c800dfa62cda7cd6eec1649a1e259b4fe1fd628024f45abf5fb419b29c2b35"
+  },
+  {
+    "code": "IR",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/ir.svg",
+    "whitespace_normalized_source_fnv1a32": "92812af",
+    "local_sha256": "2d099b9cf8c8bc0b0b1cd7aa995f92f9dcc959ef2b5857f92de0f93ab2b3001c"
+  },
+  {
+    "code": "KE",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/ke.svg",
+    "whitespace_normalized_source_fnv1a32": "1a98ef9",
+    "local_sha256": "699714862df54179d1bcaa13739176e30eacb3c066e5b9062762d8f541a79174"
+  },
+  {
+    "code": "MN",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/mn.svg",
+    "whitespace_normalized_source_fnv1a32": "ed9b160",
+    "local_sha256": "48a5f5f5886118647bdfc8b421d6b4007b09b1c71c63599ea7207bac8b385ea2"
+  },
+  {
+    "code": "MW",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/mw.svg",
+    "whitespace_normalized_source_fnv1a32": "3c8a0014",
+    "local_sha256": "c391dd8420ad6305e0ce78449965dd539b14227c3276168291911a44e04c9b74"
+  },
+  {
+    "code": "NP",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/np.svg",
+    "whitespace_normalized_source_fnv1a32": "1b384cf",
+    "local_sha256": "8ec996af31b279c4d39527e7328e1fa0f479cf86d31dbd87e81d433b0f9c36fb"
+  },
+  {
+    "code": "TV",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/tv.svg",
+    "whitespace_normalized_source_fnv1a32": "b9c0079a",
+    "local_sha256": "3d43ea9e2945d70c51c52200e4e81227aac3aa03093691340c286ec62050c8ce"
+  },
+  {
+    "code": "VE",
+    "source": "https://github.com/hampusborgos/country-flags/blob/main/svg/ve.svg",
+    "whitespace_normalized_source_fnv1a32": "a52ea246",
+    "local_sha256": "2e075d5c0dc005551eda6d64171ad288c019901f8e2639d264fce6fdab94b8f4"
+  },
+  {
+    "code": "AD",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_AD.tex",
+    "source_sha256": "37e7fef3fbb099301f4848f4fd5714136f36afb7a9263e5247b0cc7695433b95",
+    "local_sha256": "4018bd1b2260cd856edeb09fe9a8c2fd2545f73f94562bd7407e3d4494155aca",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "AF",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_AF.tex",
+    "source_sha256": "fb016e10c55c3c1677103f43317382b7a739d37f848baf0e65031e13d14928d7",
+    "local_sha256": "c33b7d13e16d04abaa49b4a39a122e54aec2a3bf57ac6b8f705a41891235f20a",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "AL",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_AL.tex",
+    "source_sha256": "69f8ead30825f2b0d56691d88a806ab43a79f4c31f7b20bea8310f7bc1bcd519",
+    "local_sha256": "ba32243163b4acb16edf0a3a7a5364fff614b73d1efa69b0a2e35d690cdd6b34",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "AR",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_AR.tex",
+    "source_sha256": "3aff668ecc190e8efd8a0b5ebec798593bb818d22e8b81bb008d39412271426e",
+    "local_sha256": "d7723d0efaffba7eb0734bf9e250b474586852aebdb601e98ccba5b88a6aef81",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "BN",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_BN.tex",
+    "source_sha256": "b326493c4f7f196d9085f94f28baa4ed64b412ddaa7afd551be526376442eacf",
+    "local_sha256": "917debe963cb06533636345a8e6c76d6a68925ef0daebc80f10c0cbb4f765da3",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "BT",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_BT.tex",
+    "source_sha256": "0f0f16b651ef6eea1631716bf54532a94aa27ded3c3d76b53ebc6e2aa55e6713",
+    "local_sha256": "5664ac443560fc52ffed7a77f645e103eb80a7661f639f7a3ce7dae40b3db24e",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "BZ",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_BZ.tex",
+    "source_sha256": "0119c1c7d432c0a7ade87fb0ad6cacbbe072d2223a9a81c48a346c1d0ae20708",
+    "local_sha256": "ec2ac0018263dfb5b99c5868e80c316f133c2e7e0ee68be35043ab59146446bd",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "CY",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_CY.tex",
+    "source_sha256": "dd48bf8fdf521f07c0bfe16cce37a7be72dc9c025a30d4ab13e8cf33b1adc7f1",
+    "local_sha256": "35e8107152dfd7a4751d8e66ee8130b53a36b57b7abbb6234aa2e00c9c007d4a",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "DM",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_DM.tex",
+    "source_sha256": "678e6a0e87f6a04b15d6e1c034fc01b5f8aaa579f06ac2c57ba6336af2429243",
+    "local_sha256": "f15784337a49965a204bc25ecf56744d76a22b08604f06baa0afaf0e52a0ac55",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "DO",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_DO.tex",
+    "source_sha256": "2cd185adc6c0fef614bf4dbc6e6c7f9284500debc19f554add11c66271ccf401",
+    "local_sha256": "b18cd86e39bba262fe3da0235e5e2e4064478106f4ecab993f1e01c1cd3e6a69",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "EC",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_EC.tex",
+    "source_sha256": "aefd319cd454b1e5677e55eb06160504bb621b9ee5a9668469450c597f6d6527",
+    "local_sha256": "6a265990fd6f619c148f46baf4b08a1b4f9a2bef79972d706752ba64889fdab6",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "EG",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_EG.tex",
+    "source_sha256": "d132abe66b1ec407cafad22471683a1de7ee58422c5ffcb9bfd303c6bd7bd90b",
+    "local_sha256": "cfbeaf039953019be7931aeafafda3379d3193b7c35ab9270c25c1b224782d47",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "ER",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_ER.tex",
+    "source_sha256": "c0408db9d009b4278b10ca560a593fcf97de3eb1634e2f61b290ffb2b6171701",
+    "local_sha256": "b9c56bc37e4636321a131d83644d84bdf22516d79b788ae09281dcf143fab706",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "ES",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_ES.tex",
+    "source_sha256": "ad2bd2af39cfb1f07871530e631ace696cd7c06599a854cb931fc1009d9501bc",
+    "local_sha256": "eb0cf15b41c45a359b9e23a15b8ec944570ab03dce4751cac71912715b0c45ca",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "FJ",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_FJ.tex",
+    "source_sha256": "adbbdf27c9dfd281ca8ab632c16d5f5b0e7b2e3671a95f09e2f5ea5eb21217bf",
+    "local_sha256": "79cf12e24535a9be3e1497bf981fc1eb5f1c0868c8cdc30b6f241080002fb8f9",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "GQ",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_GQ.tex",
+    "source_sha256": "9361b2151746201ab613e3908ff70e1f139dac49461a00218cba585d18bcd4be",
+    "local_sha256": "4659ba199c1e764f7e021022344e658cd2556e11a7a8d71ea7af8dd458a5f21e",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "GT",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_GT.tex",
+    "source_sha256": "91ec0f21ba5fd7cd2eb69b828dec5657aae2c6eeb6f6d79492f56c796988a6a8",
+    "local_sha256": "090673e261e9c6f4422f744e50a2ed40a048a3b9af504fce3bdc0377084faabe",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "HR",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_HR.tex",
+    "source_sha256": "777792b56b05fd33ff7a5b6c529fe0757f9301adab5d2b54bf1156b0c0e7ab77",
+    "local_sha256": "6d7e952203153f8b7bd145f01614eb864d859df454ed97d8815adac76c56786e",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "HT",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_HT.tex",
+    "source_sha256": "1e28b5f81a93c32dd157756d141c8fecf82d47a92b17e3798d19049ab4fbedfe",
+    "local_sha256": "51deda4ef3811b4347a2f65afa5b47db326da40912717e56471bf46c6108ff56",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "KH",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_KH.tex",
+    "source_sha256": "45efa7cd10c675c3375bee223b893b33933cc36df3f633fcd24d4b42764c4411",
+    "local_sha256": "1661f5fcb1e6e0006f52496448f11dfcd1f122088339b5287b274e938b6f7542",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "KI",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_KI.tex",
+    "source_sha256": "eb4ced494460939dd48efa8e83861a54d022e93d09b66d5b95566e410d301a72",
+    "local_sha256": "c2f82b6547a9ea659c5152e883612d07577aafddf5caf9f502f36be6f9dab424",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "KZ",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_KZ.tex",
+    "source_sha256": "ce94adf3eb3a7288f6d6853bc20de3f6743e38718d75041fdfdac5d74543ecf0",
+    "local_sha256": "74f17b26513d279ef9cc65e9102ba7dafe5d65a296504cdcb72c3ff2ed4c01e8",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "LI",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_LI.tex",
+    "source_sha256": "0b1b0f2abef20988754de8be56ddb748aedd48812d42ce93f25f44b37c3a1bd4",
+    "local_sha256": "ca6906a4a6eb8b96e78d41d10ab23a2cd3efaa01433c6b368746d9b8247074f9",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "LK",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_LK.tex",
+    "source_sha256": "6d60bf00bea2f94854f8ae2cb2ff2ea9022d2d7693d0cd76528767c09d259e75",
+    "local_sha256": "49c2182c759847f3420651dbdd61eef1172590f74c28042a2076413c8dd4e9b3",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "MD",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_MD.tex",
+    "source_sha256": "bdbb59b991fee14c928dd94664aea4bc7d0a68de709cf00e4d2d4ffe45c07ebd",
+    "local_sha256": "7b9b0ab62f2549e9db7b0dec6dc112c0eebc9928caf15de75cb8c287fd5f942b",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "ME",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_ME.tex",
+    "source_sha256": "bc3f20df7f65b0fa6ba25197f8a59d6ff7b85206686e87a53494496ccdd3ca8c",
+    "local_sha256": "ed8ff4ec105fc2584ce21fe3727d8d7b89cec1e38046881c4a270f9c4226d589",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "MT",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_MT.tex",
+    "source_sha256": "bc7ca5d637bd1f000554a0102af255d52d072d107437cfc2e7a78cdc6eed9e05",
+    "local_sha256": "0bf82ddaaf627499d29a1783881c2d30c5f08beee3ba9d16a57fbfe0e0097467",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "MX",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_MX.tex",
+    "source_sha256": "98535a55a5b57e9ccb7c0a58167bfb31e3be80533fdb8fdd484665b2d46e4074",
+    "local_sha256": "fb565add4f0eb60ef5b1e618b1f350fd82634dd987c353cbf788898341936b60",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "MZ",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_MZ.tex",
+    "source_sha256": "3d7a35db897b8dcf170ef160554963bb304871167528421a602ee6b12dd16080",
+    "local_sha256": "64f08fe2c28620c2d3f70a16864ee7e40aa60f6b89b505a6ae913254b6f96911",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "NI",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_NI.tex",
+    "source_sha256": "10ff63c82adb492878d84720a9f0b9cc108fe8035125ee98a71335f7f601ba5b",
+    "local_sha256": "d53570b3f9722846d6a602a5d8be5a21a93c035bb056f7104da015aefc1af5cf",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "OM",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_OM.tex",
+    "source_sha256": "5e2eedfbbcc43acbfd90573ad7d4ab140bd09eef76c7fb993614abd4b1340e66",
+    "local_sha256": "7513a973b28424aa4e8cec32e2870da51714e7308962176c76e72ba063774683",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "PG",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_PG.tex",
+    "source_sha256": "9b7547ff566b84b35809a6f0b2f96e5146b1c0f19b6f584dfa53e97b5d9a2475",
+    "local_sha256": "61b6bdb400293d6eb46190d88c7ec4c1e3099ae30dde7aced1aa569c6e6fb342",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "PT",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_PT.tex",
+    "source_sha256": "93b30478c90fd8ec58f90255fb9b20b7a6838d18dd4886e95aac04cb45f5999b",
+    "local_sha256": "48f7a749cbe1b817b3584db4ef16edf03cba4dbfa2c2e461792ce3417c8581e6",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "PY",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_PY.tex",
+    "source_sha256": "8bb4a45a632d743adc373766a1fea3a9164c07a59d39c07412b03fe42f784078",
+    "local_sha256": "a1f53676bad1bd4aa0f711465e83c5712f32cf7d78d38515fe3005811438e52b",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "RS",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_RS.tex",
+    "source_sha256": "05c46d23e16dfffbf32938405d1ec1e916b1ece5ea682dcb0866d1d3d5d466fe",
+    "local_sha256": "4bc24317006042f28ff76c120566e5c6b80970827e845df12b3700ca9302db6a",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "SA",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_SA.tex",
+    "source_sha256": "7fb795b9af5cd7e22dff2427258fe207a6167d3f2c86bb5e4a8c02bc73337894",
+    "local_sha256": "a1eb71b9e60025956be8eb3213dc0b640d97cdcd971a677104d56b39f149aeb3",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "SI",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_SI.tex",
+    "source_sha256": "1471d924416ef99d6b055d295dd0aad0638fd198535e572cd413b0e3d5046bb0",
+    "local_sha256": "e1e67be798fa785024762f89e0123f0d797806a80eb21b577f4f51d7dd116aee",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "SK",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_SK.tex",
+    "source_sha256": "361e23520a321183bbc232b3cc817442ad958ec558a04fabbe1deed3c083709a",
+    "local_sha256": "c58288ef1dc026962f2015d9934d70cb6d480b97f6f84000c66c75acf69f20ca",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "SM",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_SM.tex",
+    "source_sha256": "8248ceb780406e04cf0c1f225ed28d90de7892749eed78b54e80457d167adfd6",
+    "local_sha256": "305b3c3fea23c559122eb56a0d4466d2189e10f1a6cf45e1a46b93cd535909e9",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "SV",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_SV.tex",
+    "source_sha256": "fe7353a4f0b977dc9419726e6e0c4d6ed116dd28b65faf7337079c63e01f1816",
+    "local_sha256": "a91f48f825a837e7c5f35fd020654dc1da641fbd91392842d754d257be3740c6",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "SZ",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_SZ.tex",
+    "source_sha256": "868bb90df2ff891b55312be08962616d37db40aa89e8a80ce3c8bcff3745c25f",
+    "local_sha256": "8bd7a9f1893f1e0588e874eed9c819291b629b32ac604d7e27438cf488928c45",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "TM",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_TM.tex",
+    "source_sha256": "eba631d74039c94b38515a4d6bd05165f555c7650f6078cc9a431e6bc33d7fa9",
+    "local_sha256": "28d419fd24c3d2dec160a46f4e56385b9fbe2648e5afb6e010e50017f982c8cc",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "UG",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_UG.tex",
+    "source_sha256": "7427a529f4ecba9db0f2f366356f6784bcfee43554ed7301516c162c62c29f9a",
+    "local_sha256": "e990ed313f4a9e025dea8ac4f4053039b2620d02981ca1870134a35e96fada61",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "VA",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_VA.tex",
+    "source_sha256": "8e271771b731ccf437aeb6d6a3b83a348acf447f66effb761a21a3a2b2020ea6",
+    "local_sha256": "bb65f25beb51c32500d6f75d1fe4b0da6fed80cfa597b6b569994b639f2f1557",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "VU",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_VU.tex",
+    "source_sha256": "deb0ed0f6c075fd4ac44fd96cd31ba0c5acf1eae2a75d31486078d10ec08bcae",
+    "local_sha256": "80aa4c1360df93c55059eb04a0d64e0866230f5386cbeea9f1705e0931adcb20",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "ZM",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_ZM.tex",
+    "source_sha256": "1d7a996114103b0eec752c8ccf5e80003f5de52042681fabeea7795707694495",
+    "local_sha256": "c3eec0265bbd1cce51fcd1da233bbaf63619a6a069ae79a1a8ae4edc8e627768",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  },
+  {
+    "code": "ZW",
+    "source": "https://ctan.org/pkg/worldflags",
+    "source_version": "2023-11-12",
+    "source_file": "worldflag_ZW.tex",
+    "source_sha256": "879f3bd18303c35f01ccffcad7de58b272dff3a8fe2383a813b966232be7d85e",
+    "local_sha256": "787b4fd25b763a1f772b51b7908c518e28acaaa4513a29c847b81fffac8a14c7",
+    "method": "rendered worldflags/TikZ via PDF into lossless 900px PNG; embedded in static SVG; exact source ratio",
+    "editorial_status": "beta draft; official/current flag and usage rules not yet fully reviewed"
+  }
+]

@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Validate the complete internal-test source. Optional unsigned SDK build on macOS; never uploads."""
+from pathlib import Path
+import argparse,json,subprocess,sys,shutil,hashlib
+D=Path(__file__).resolve().parent
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--browser',action='store_true',help='Run full Chromium regression suite (requires Playwright)');p.add_argument('--unsigned-ios',action='store_true',help='Run unsigned Xcode SDK build, macOS only');a=p.parse_args()
+r=json.loads((D/'IMPORT-REPORT.json').read_text());assert r['playable']==195 and r['pending']==[], 'Do not build incomplete source'
+subprocess.run([sys.executable,'test_content_gate.py'],cwd=D,check=True)
+if a.browser:
+ for test in ['test_bulk_assets.py','test_v0140.py','test_flag_regression_v0140.py','test_purchase.py','test_locale_it.py','test_locale_pt.py','test_play_polish.py','test_new_flag_play.py']:
+  subprocess.run([sys.executable,test],cwd=D,check=True,timeout=420)
+if a.unsigned_ios:
+ if not shutil.which('xcodebuild'):p.error('Apple Xcode SDK is required')
+ subprocess.run(['xcodebuild','-project','ios/PentoAtlas.xcodeproj','-scheme','PentoAtlas','-configuration','Release','-destination','generic/platform=iOS','-derivedDataPath',str(D/'build-unsigned'),'CODE_SIGNING_ALLOWED=NO','CODE_SIGNING_REQUIRED=NO','build'],cwd=D,check=True)
+print('PASS complete source preflight. No signing, no upload, no App Store Connect changes.')
