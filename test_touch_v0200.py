@@ -4,7 +4,7 @@ import shutil,os
 D=Path(__file__).parent
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'),args=['--no-sandbox']);p=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce');errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}})}''');p.set_content((D/'PENTO-ATLAS-v0.24.0.html').read_text());p.evaluate("save.sound=false;save.vibration=false;setPreviewPro(true);setLanguage('ja');openGame(FLAGS.findIndex(f=>f.code==='FR'),0,'normal');game.p.forEach(q=>{q.o=0;q.at=null});render()")
+ p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}})}''');p.set_content((D/'PENTO-ATLAS-v0.27.0.html').read_text());p.evaluate("save.sound=false;save.vibration=false;setPreviewPro(true);setLanguage('ja');openGame(FLAGS.findIndex(f=>f.code==='FR'),0,'normal');game.p.forEach(q=>{q.o=0;q.at=null});render()")
  assert p.locator('.actionrow button').count()==5
  assert p.locator('.actionrow button[onclick="undoMove()"]').is_disabled()
  assert p.evaluate('save.lift===2&&save.snap===2&&TOUCH_LIFT===2&&TOUCH_SNAP===2')
@@ -20,7 +20,7 @@ with sync_playwright() as pw:
  assert p.evaluate("Math.abs(dragging.latest.clientY-$('.dragghost').getBoundingClientRect().top-dragging.h*dragging.geom.sy-25)<1")
  touch('touchCancel',[]);assert p.evaluate('game.p[0].at===null&&dragging===null')
  # Clear one piece, visible Undo restores it in the standard mode.
- p.evaluate('hint()');assert p.locator('.actionrow button[onclick="undoMove()"]').is_enabled();p.locator('.actionrow button[onclick="undoMove()"]').click();assert p.evaluate('game.p.every(q=>q.at===null)')
+ p.evaluate("hint();{const i=selected,q=game.p[i];q.o=0;const target=new Set(q.pts.map(v=>v.join(',')));game.p.forEach((r,j)=>{if(j!==i&&r.at&&shape(r).some(([x,y])=>target.has(`${x+r.at[0]},${y+r.at[1]}`)))r.at=null});commitPlacement(i,Math.min(...q.pts.map(v=>v[0])),Math.min(...q.pts.map(v=>v[1])))}");assert p.locator('.actionrow button[onclick="undoMove()"]').is_enabled();p.locator('.actionrow button[onclick="undoMove()"]').click();assert p.evaluate('game.p.every(q=>q.at===null)')
  # Pinch then release should never place a piece.
  p.evaluate("openGame(0,2,'classic');game.p.forEach(q=>q.at=null);render()")
  r=p.locator('.board').bounding_box();cx=r['x']+r['width']/2;cy=r['y']+r['height']/2

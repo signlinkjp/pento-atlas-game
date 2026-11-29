@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 D=Path(__file__).parent
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM_PATH') or (__import__('shutil').which('chromium') or pw.chromium.executable_path),args=['--no-sandbox']);p=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce');errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}})}''');p.set_content((D/'PENTO-ATLAS-v0.24.0.html').read_text());p.evaluate("save.sound=false;save.vibration=false;setPreviewPro(true);setLanguage('ja');openGame(FLAGS.findIndex(f=>f.code==='FR'),0,'normal');game.p.forEach(q=>{q.o=0;q.at=null});render()")
+ p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}})}''');p.set_content((D/'PENTO-ATLAS-v0.27.0.html').read_text());p.evaluate("save.sound=false;save.vibration=false;setPreviewPro(true);setLanguage('ja');openGame(FLAGS.findIndex(f=>f.code==='FR'),0,'normal');game.p.forEach(q=>{q.o=0;q.at=null});render()")
  assert p.evaluate('FLAGS.length===195&&HERITAGE.length===6&&game.p.length===4')
  p.screenshot(path=str(D/'touch-normal.png'),full_page=True)
  def dest(i,x,y,touch=False):
@@ -23,7 +23,7 @@ with sync_playwright() as pw:
  p.evaluate('select(2)');p.locator('button[onclick="transform(\'rotate\')"]').click();assert p.evaluate('game.p[2].o===1');p.locator('button[onclick="transform(\'flip\')"]').click();assert p.evaluate('game.p[2].o!==1');p.evaluate('cyclePiece(1)');assert p.evaluate('selected===3')
  for _ in range(8):
   if p.evaluate("page!=='play'"):break
-  p.evaluate('hint()')
+  p.evaluate("hint();{const i=selected,q=game.p[i];q.o=0;const target=new Set(q.pts.map(v=>v.join(',')));game.p.forEach((r,j)=>{if(j!==i&&r.at&&shape(r).some(([x,y])=>target.has(`${x+r.at[0]},${y+r.at[1]}`)))r.at=null});commitPlacement(i,Math.min(...q.pts.map(v=>v[0])),Math.min(...q.pts.map(v=>v[1])))}")
  assert p.evaluate("save.wins['FR-0']===true");p.evaluate("document.querySelector('dialog').close();openGame(0,2,'classic')")
  assert p.locator('.texture').count()==0 and p.locator('button[onclick="hint()"]') .count()==0
  p.screenshot(path=str(D/'touch-classic.png'),full_page=True)

@@ -10,14 +10,14 @@ for n in ['index.html','data-expanded.js','knowledge.js','locales.js','heritage.
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM_PATH') or (__import__('shutil').which('chromium')),args=['--no-sandbox']);c=b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce');c.set_offline(True);p=c.new_page();errors=[];requests=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:requests.append(r.url));p.on('dialog',lambda d:d.accept())
  p.evaluate('''()=>{const data={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v,removeItem:k=>delete data[k]}});localStorage.setItem('pento-atlas-v1',JSON.stringify({wins:{'FR-0':true},games:{},stamps:{FR:'2026-11-01T00:00:00Z'},lang:'ja',sound:false}))}''')
- p.set_content((D/'PENTO-ATLAS-v0.24.0.html').read_text().replace('<head>','<head><script>const EXPECTED_COUNTRIES='+str(__import__('json').loads((D/'IMPORT-REPORT.json').read_text())['playable'])+';</script>',1));assert p.evaluate("save.wins['FR-0']&&!hasPro()&&FLAGS.length===EXPECTED_COUNTRIES&&HERITAGE.length===6&&FLAGS.filter(canPlay).length===30")
+ p.set_content((D/'PENTO-ATLAS-v0.27.0.html').read_text().replace('<head>','<head><script>const EXPECTED_COUNTRIES='+str(__import__('json').loads((D/'IMPORT-REPORT.json').read_text())['playable'])+';</script>',1));assert p.evaluate("save.wins['FR-0']&&!hasPro()&&FLAGS.length===EXPECTED_COUNTRIES&&HERITAGE.length===6&&FLAGS.filter(canPlay).length===30")
  p.evaluate("goto('heritage')");assert p.locator('button[onclick="openPro()"]').count()==1
  assert p.evaluate("startHeritage(0,0)===false&&!heritageCount()")
  p.evaluate("setPreviewPro(true);goto('heritage')");assert p.locator('.heritagecard').count()==6
  assert p.evaluate("!showHeritage(0)")
  solve="game.p.forEach(q=>{q.o=0;q.at=[Math.min(...q.pts.map(v=>v[0])),Math.min(...q.pts.map(v=>v[1]))]});win()"
  assert p.evaluate("startHeritage(0,0,'normal')&&game.f.country==='JP'")
- p.evaluate("hint();leavePlay(-1)")
+ p.evaluate("hint();{const i=selected,q=game.p[i];q.o=0;const target=new Set(q.pts.map(v=>v.join(',')));game.p.forEach((r,j)=>{if(j!==i&&r.at&&shape(r).some(([x,y])=>target.has(`${x+r.at[0]},${y+r.at[1]}`)))r.at=null});commitPlacement(i,Math.min(...q.pts.map(v=>v[0])),Math.min(...q.pts.map(v=>v[1])))};leavePlay(-1)")
  assert p.evaluate("startHeritage(0,0,'normal')&&game.p.some(q=>q.at!==null)&&page==='play'")
  p.screenshot(path=str(D/'heritage-play.png'))
  p.evaluate("globalThis.normalBefore=JSON.stringify([save.wins,save.noHintWins,save.games,save.stamps,save.masterSolutions,save.timeBests]);"+solve)

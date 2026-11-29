@@ -1,0 +1,15 @@
+PENTO ATLAS v0.25.0 — 2026-11-29
+PASS test_v0250.py: Japan six-piece mirrored alternative solution; final mouse drag auto-clear both modes; hints auto-clear; legacy full-board recovery; resume flags/heritage; access; settings back; 9 localized home/settings XL; 3972 reference/reflected completion checks with incomplete rejection.
+PASS test_resume_storage_v0250.py: serialized mock save across new documents; final simulated touch drag Japan 6 pieces auto-clear; image loaded; cleared record retained and resume removed; 9 languages x 3 viewport widths, XL home/settings.
+PASS test_release_v0240.py: 1986 reference solutions, native entitlement mock, save sanitation, nine-language settings/privacy.
+PASS test_purchase.py: simulated native purchase/restore/revocation, no native preview bypass.
+PASS test_return_v0230.py: six touch return cases, mouse return, undo, cancel, unlimited hints, strong fixed settings.
+PASS test_reveal_intro_v0220.py: 7945 reference piece and 63560 orientation cases, no-hint reveal, intro, touch/mouse related display regressions.
+PASS test_touch_v0210.py: smooth ghost movement, piece edges, 201 image decodes, 16 representative clear dialogs.
+PASS test_play_polish.py: texture rendering and 9 languages x 3 widths XL.
+PASS test_touch_v0200.py: fixed strongest lift/snap, touch lift, cancel, pinch, zoom reset, 36 locale/viewport XL checks.
+PASS test_locale_it.py and test_locale_pt.py: 188 literal translation keys, 240 entries per non-JA/EN locale, 13 screens x 3 widths XL.
+PASS test_content_gate.py: 195 countries/975 boards/780 country knowledge cards + 6 heritage/18 boards/6 cards, 201 result assets; iOS web files match; source SVG hashes.
+PASS unchanged byte comparison v0.24.0: data-expanded.js, knowledge.js, heritage.js, clear-art.js, native Swift app.
+PASS Swift parser only (not Apple SDK build).
+LIMIT: browser navigation to test origin ERR_BLOCKED_BY_ADMINISTRATOR; used mocked serialized storage on fresh documents instead. iOS actual persistence, touch feel, Xcode SDK compile, signing, actual purchase, TestFlight not performed. Existing release gates on content review, material rights and published privacy/support remain. No GitHub/Apple changes.

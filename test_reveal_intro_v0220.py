@@ -2,7 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import os,shutil
 D=Path(__file__).parent
-html=(D/'PENTO-ATLAS-v0.24.0.html').read_text()
+html=(D/'PENTO-ATLAS-v0.27.0.html').read_text()
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'),args=['--no-sandbox'])
  c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='no-preference');c.set_offline(True)
@@ -39,7 +39,7 @@ with sync_playwright() as pw:
  # Time attack and heritage retain their original pure monochrome rules; normal flag still uses textures.
  p.evaluate("startTime(0,0);game.p[0].o=0;commitPlacement(0,Math.min(...game.p[0].pts.map(v=>v[0])),Math.min(...game.p[0].pts.map(v=>v[1])))");assert p.locator('.board .flag-revealed').count()==0 and p.locator('.board .filled .mono-tile').count()==5
  p.evaluate("startHeritage(0,0,'classic');game.p[0].o=0;commitPlacement(0,Math.min(...game.p[0].pts.map(v=>v[0])),Math.min(...game.p[0].pts.map(v=>v[1])))");assert p.locator('.board .flag-revealed').count()==0 and p.locator('.board .filled .mono-tile').count()==5
- p.evaluate("openGame(0,0,'normal');hint()");assert p.locator('.board .filled .texture').count()==5
+ p.evaluate("openGame(0,0,'normal');hint();{const i=selected,q=game.p[i];q.o=0;const target=new Set(q.pts.map(v=>v.join(',')));game.p.forEach((r,j)=>{if(j!==i&&r.at&&shape(r).some(([x,y])=>target.has(`${x+r.at[0]},${y+r.at[1]}`)))r.at=null});commitPlacement(i,Math.min(...q.pts.map(v=>v[0])),Math.min(...q.pts.map(v=>v[1])))}");assert p.locator('.board .filled .texture').count()==5
  # New document launch auto-dismisses; reduced-motion document omits intro.
  a=c.new_page();a.on('pageerror',lambda e:errors.append(str(e)));a.set_content(html);assert a.locator('#atlas-intro').count()==1;a.locator('#atlas-intro').wait_for(state='detached',timeout=5000);assert not a.locator('main').evaluate('el=>el.inert')
  rm=b.new_context(reduced_motion='reduce');z=rm.new_page();z.set_content(html);assert z.locator('#atlas-intro').count()==0

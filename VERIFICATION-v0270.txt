@@ -1,0 +1,9 @@
+v0.27.0 actual tests (Chromium / simulated storage and touch)
+PASS navigation: 9 sections; settings/privacy return; choose origin; play board+undo preservation; time continuity; pro/settings nesting; modal close/settings; 9 languages x 3 widths x 13 main screens (351 layout checks), no JS errors.
+PASS hint: 35 repeat hints without state/history/storage mutation; exact five-cell overlay; rotate/flip; selected change; manual six-piece auto-clear; existing placement preserved; no hint classic/time; heritage; 9 language UI; 3972 completion cases; no JS exceptions.
+PASS Japan mirrored final mouse drag both modes; manual hinted placements; legacy save recovery; resume flags/heritage/access; localized home and settings XL; 3972 reference/reflected completion checks.
+PASS mocked native bridge, buy/restore routing, pending/cancel/error, grant/revoke, deletion independence.
+PASS 6 simulated touch return cases; mouse return; undo; cancel; strongest lift/snap; hint regression.
+PASS serialized mock storage across fresh documents; 6-piece final simulated touch drag; 9 languages x 3 widths home/settings XL.
+PASS content integrity 195 countries, 975 flag boards, 780 flag cards, 18 heritage boards, 201 result assets; native web bundle matches.
+No actual iOS compile, device, persistent storage, real StoreKit or upload verification.

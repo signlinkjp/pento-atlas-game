@@ -7,7 +7,7 @@ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--browser',action
 r=json.loads((D/'IMPORT-REPORT.json').read_text());assert r['playable']==195 and r['pending']==[], 'Do not build incomplete source'
 subprocess.run([sys.executable,'test_content_gate.py'],cwd=D,check=True)
 if a.browser:
- for test in ['test_release_v0240.py','test_bulk_assets.py','test_v0140.py','test_flag_regression_v0140.py','test_purchase.py','test_locale_it.py','test_locale_pt.py','test_play_polish.py','test_new_flag_play.py','test_touch_v0190.py','test_touch_v0200.py','test_touch_v0210.py','test_reveal_intro_v0220.py','test_return_v0230.py']:
+ for test in ['test_navigation_v0270.py','test_hint_v0260.py','test_v0250.py','test_resume_storage_v0250.py','test_release_v0240.py','test_bulk_assets.py','test_v0140.py','test_flag_regression_v0140.py','test_purchase.py','test_locale_it.py','test_locale_pt.py','test_play_polish.py','test_new_flag_play.py','test_touch_v0190.py','test_touch_v0200.py','test_touch_v0210.py','test_reveal_intro_v0220.py','test_return_v0230.py']:
   subprocess.run([sys.executable,test],cwd=D,check=True,timeout=420)
 if a.unsigned_ios:
  if not shutil.which('xcodebuild'):p.error('Apple Xcode SDK is required')

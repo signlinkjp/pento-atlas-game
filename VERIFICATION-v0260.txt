@@ -1,0 +1,11 @@
+PENTO ATLAS v0.26.0 / 2026-11-29
+PASS test_hint_v0260.py: 35 repeated hints, unchanged board/orientation/save/history/mock storage; exact 5-cell guide; rotation/flip and selection; manual 6-piece auto-clear; overlapping placed piece not removed; classic/time disabled; heritage; 9 locale text/XL; 3972 reference/reflection completion and incomplete rejection.
+PASS test_v0250.py: actual mouse final placement both modes, legacy completed saves, resume/access, settings navigation/localization, 3972 completion checks.
+PASS test_return_v0230.py: 6 simulated touch returns, mouse return, undo/cancel, strongest snap/lift, 9-language guide, manual placements using unlimited hints.
+PASS test_purchase.py: mocked native bridge and access control (not real StoreKit).
+PASS test_resume_storage_v0250.py: serialized mock storage restart and final simulated touch placement, 9 languages x 3 widths home/settings XL.
+PASS test_touch_v0210.py: pixel-following drag, perimeter, 201 image decodes, 16 result dialogs offline.
+PASS test_reveal_intro_v0220.py: 7945 pieces, 63560 orientations, classic reveal, opening/skip/reduced motion, mode isolation.
+PASS preflight_testflight.py: content integrity, 195 countries, 975 flag layouts, 780 flag cards, 18 heritage layouts, 201 result assets, native bundle equality.
+LIMITS: browser Chromium, simulated touch and mock storage only; no Xcode compilation, actual iPhone persistence/gestures, actual StoreKit purchase, signing or upload. Not full editorial review or all historical tests rerun.
+PASS protected data-expanded.js, knowledge.js, heritage.js, clear-art.js, native Swift and privacy manifest byte-identical to v0.25.0.
