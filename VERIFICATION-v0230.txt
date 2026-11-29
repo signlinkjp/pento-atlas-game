@@ -1,0 +1,11 @@
+PENTO ATLAS v0.23.0 — verification (2026-11-29)
+Base: v0.22.0. Version 1.0.0, candidate Build 6; no build or upload performed.
+PASS content gate: 195 countries, 975 flag boards, 780 flag knowledge cards, 201 bundled result assets; native Web resources identical.
+PASS test_return_v0230.py: old weak settings migrate to maximum, no selectors, 9-language guide, six touch return cases (normal/classic x selected row/arrow/tray), mouse return, undo, touch cancellation, unlimited normal hints across three boards, classic no hints.
+PASS test_touch_v0190.py: mouse and touch placement, snap, removal, invalid drop, transform, selection, hint, 1986 reference solutions, 27 layout checks.
+PASS test_touch_v0200.py: fixed max lift/snap, measured simulated touch offset, cancellation, undo, pinch, zoom reset, 36 locale/viewport XL checks.
+PASS test_touch_v0210.py: pixel following, perimeter edges, artwork retained, 201 PNG decodes, 16 representative result dialogs offline.
+PASS test_reveal_intro_v0220.py: 7945 reference pieces, 63560 orientation cases, 7945 wrong position cases; opening, skip, timeout, reduced motion; classic reveal and alternate solutions.
+PASS test_purchase.py: mocked native bridge, no preview bypass, purchase/restore routing and entitlement UI. Not real StoreKit.
+Three concurrent Chromium tests crashed due to execution environment; all three passed when rerun sequentially.
+No actual iOS SDK compile, real device test, signing, Apple upload, or Github Actions. No DOG changes.

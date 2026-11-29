@@ -1,0 +1,12 @@
+PENTO ATLAS v0.24.0 — limited release corrections
+Baseline v0.23.0. No new game features.
+PASS test_content_gate.py: 195 countries, 975 flag boards, 780 flag cards, 201 result assets, native bundle synchronization.
+PASS test_release_v0240.py: 1986 reference solves, native entitlement mock on choose/free play, invalid saved records isolated, valid board resume, 9 language settings/privacy text, no JS errors.
+PASS test_purchase.py: mock buy/restore/pending/cancel/error/grant/revoke, escaping, no preview bypass, deletion independence.
+PASS test_return_v0230.py: strongest settings, 6 simulated touch return cases, mouse return/cancel/Undo, unlimited hints, 9 language guide.
+PASS test_reveal_intro_v0220.py (before final wording-only update): 7945 reference pieces, 63560 orientations, 7945 mismatches, opening, mouse drag, resume, alternate solution and mode isolation.
+PASS test_v0140.py: all reference solutions, heritage, PRO gate, independent records, 9 languages x 3 widths XL, offline mock browser.
+PASS byte comparisons with original ZIP: puzzle data, knowledge, heritage, clear art, native StoreKit code unchanged.
+BLOCKED: real browser file origin navigation ERR_BLOCKED_BY_ADMINISTRATOR; persistent storage across actual restarts not verified. All save/restore browser tests used mock storage.
+OPEN: 195-country official flag and factual/translation editorial review, asset use/cultural review; publication of privacy/support URLs; Xcode compilation/signing; actual Apple StoreKit sandbox and physical iPhone offline tests.
+No GitHub write, no Actions, no Apple upload, no external publication.

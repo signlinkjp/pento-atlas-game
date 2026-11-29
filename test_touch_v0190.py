@@ -1,14 +1,13 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import shutil,os
 D=Path(__file__).parent
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'),args=['--no-sandbox']);p=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce');errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}})}''');p.set_content((D/'PENTO-ATLAS-v0.22.0.html').read_text());p.evaluate("save.sound=false;save.vibration=false;setPreviewPro(true);setLanguage('ja');openGame(FLAGS.findIndex(f=>f.code==='FR'),0,'normal');game.p.forEach(q=>{q.o=0;q.at=null});render()")
+ b=pw.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM_PATH') or (__import__('shutil').which('chromium') or pw.chromium.executable_path),args=['--no-sandbox']);p=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce');errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+ p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}})}''');p.set_content((D/'PENTO-ATLAS-v0.24.0.html').read_text());p.evaluate("save.sound=false;save.vibration=false;setPreviewPro(true);setLanguage('ja');openGame(FLAGS.findIndex(f=>f.code==='FR'),0,'normal');game.p.forEach(q=>{q.o=0;q.at=null});render()")
  assert p.evaluate('FLAGS.length===195&&HERITAGE.length===6&&game.p.length===4')
  p.screenshot(path=str(D/'touch-normal.png'),full_page=True)
  def dest(i,x,y,touch=False):
-  return p.evaluate('''([i,x,y,t])=>{let g=boardGeom(),a=shape(game.p[i]),w=Math.max(...a.map(c=>c[0]))+1,h=Math.max(...a.map(c=>c[1]))+1;return [g.x+x*g.sx+w*g.sx/2,g.y+y*g.sy+(t?h*g.sy+12:h*g.sy/2)]}''',[i,x,y,touch])
+  return p.evaluate('''([i,x,y,t])=>{let g=boardGeom(),a=shape(game.p[i]),w=Math.max(...a.map(c=>c[0]))+1,h=Math.max(...a.map(c=>c[1]))+1;return [g.x+x*g.sx+w*g.sx/2,g.y+y*g.sy+(t?h*g.sy+25:h*g.sy/2)]}''',[i,x,y,touch])
  def xy(loc):
   r=loc.bounding_box();return [r['x']+r['width']/2,r['y']+r['height']/2]
  def canonical(i):return p.evaluate('i=>[Math.min(...game.p[i].pts.map(q=>q[0])),Math.min(...game.p[i].pts.map(q=>q[1]))]',i)

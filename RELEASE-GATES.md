@@ -6,3 +6,6 @@
 - StoreKit 2 source and mocked native bridge regression pass, no actual Apple SDK compilation, signing, StoreKit sandbox, TestFlight upload or iPhone test. Use test environment; never pay to test. Verify bundle, team, unused build, actual pricing and product IDs before uploading.
 - No external network requests in mock browser tests. Actual device persistence, haptics, sound, gestures, offline behavior, memory and speed remain open.
 - Publish real privacy/support URLs and complete App Privacy questionnaire after reviewing actual production behavior. Verify trademarks. No approval for public distribution yet.
+
+## v0.24.0 limited corrections
+See TESTFLIGHT-HANDOFF.md and VERIFICATION-v0240.txt. Production publication, full editorial review, real storage on device, SDK build and actual StoreKit verification remain open. No feature expansion.
