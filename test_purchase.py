@@ -1,7 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 D=Path(__file__).parent
-s=(D/'PENTO-ATLAS-v0.18.0.html').read_text().replace('const ATLAS_PREVIEW=true;','')
+s=(D/'PENTO-ATLAS-v0.20.0.html').read_text().replace('const ATLAS_PREVIEW=true;','')
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM_PATH') or (__import__('shutil').which('chromium')),args=['--no-sandbox']);p=b.new_page(viewport={'width':390,'height':844});errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('dialog',lambda d:d.accept())
  p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}});window.sent=[];window.webkit={messageHandlers:{pentoPurchase:{postMessage:x=>sent.push(x)}}};localStorage.setItem('pento-atlas-v1',JSON.stringify({pro:true,owned:true,lang:'ja',sound:false}));}''');p.set_content(s.replace('<head>','<head><script>const EXPECTED_COUNTRIES='+str(__import__('json').loads((D/'IMPORT-REPORT.json').read_text())['playable'])+';</script>',1))

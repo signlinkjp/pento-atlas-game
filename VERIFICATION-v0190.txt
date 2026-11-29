@@ -1,0 +1,7 @@
+PENTO ATLAS v0.19.0 — interaction-focused update
+PASS test_touch_v0190.py: Chromium mouse and CDP touch drag, 5-cell snap preview, placed piece select/remove, undo, invalid-drop original retention, board-to-tray drag, rotate/flip, cycle selection, hint clear, monochrome classic, all 1986 reference solutions, 9 locales x 3 widths XL (horizontal overflow).
+PASS test_content_gate.py: country/board/card content integrity, source hash manifest, native bundle sync.
+PASS test_purchase.py: mock native bridge, no preview bypass, purchase/restore routing, state grant/revoke.
+PASS test_new_flag_play.py: 4 complex flag hint clears; AF historical context visible.
+PASS test_play_polish.py: shared artwork, classic monochrome, hint, 27 XL layout checks.
+LIMITATIONS: no iOS SDK compile, signing, device or actual StoreKit test. Pinch/pan behavior is implemented but not independently gesture-tested on iOS. Previous release blockers remain. Prior VERIFICATION.txt describes v0.18.0 only.

@@ -1,0 +1,8 @@
+PENTO ATLAS v0.20.0 — touch interaction follow-up
+PASS test_touch_v0190.py: mouse/touch drag, snap preview, invalid drop retention, removal, return, undo, rotation/flip, selection, hint clear, 1986 reference solutions, 27 locale/viewport XL checks.
+PASS test_touch_v0200.py: 3-level lift/snap settings and mocked persistence, measured touch ghost lift difference, weak/strong snap, cancelled touch rollback, normal Undo visible, CDP pinch/no accidental placement, zoom reset, 36 locale/viewport XL checks incl. tray tile bounds.
+PASS test_play_polish.py: guided artwork, classic monochrome/no guide/no hint, 27 locale/viewport XL checks.
+PASS test_purchase.py: mocked native bridge, no preview bypass, purchase/restore routing, entitlement grant/revoke.
+PASS preflight_testflight.py: full content, manifest integrity, iOS bundle sync.
+PASS byte comparison with v0.19.0: all 195-country game data, knowledge, heritage, native Swift, privacy manifest identical.
+LIMITATIONS: Chromium/CDP synthetic touch, not iPhone or WKWebView. Persistence tests use mocked localStorage. No Xcode SDK build, signing, actual payment or Apple upload. Small screens may need vertical scrolling. Existing release gates remain.
