@@ -1,0 +1,11 @@
+PENTO ATLAS v0.21.0 / 2026-11-29
+PASS test_touch_v0210.py: in-place selection, 3 px raw drag delta while snap preview remains, independent piece perimeter, flag pattern preservation, offline decode of 201 bundled PNGs, actual dialog display for eight representative countries in both modes.
+PASS test_touch_v0190.py: mouse and synthetic touch drag, invalid placement rollback, return to tray, selection, transform, undo, reference solutions 1986/1986, 27 layout checks.
+PASS test_touch_v0200.py: lift/snap settings, touch cancellation, pinch, zoom reset, visible undo, 36 locale/viewport XL checks.
+PASS test_play_polish.py: shared artwork, classic mode, 27 locale/viewport XL checks.
+PASS test_v0140.py: 1986 reference solutions, heritage completion and progress separation, offline, mocked storage.
+PASS test_purchase.py: mocked native purchase bridge / entitlement / restoration / fail closed.
+PASS test_content_gate.py: 195 countries, 975 flag boards, 18 heritage boards, 780 flag cards, 201 result images, native bundle sync.
+PASS Swift syntax parse (not Xcode SDK typecheck).
+PASS byte comparison with v0.20.0: all flag data, knowledge, heritage, locale dictionary and Swift purchase implementation identical.
+LIMITATIONS: browser-based Chromium/CDP; no measured iPhone FPS, real WKWebView clear-time measurement, persistent device storage, Xcode SDK build, signing or actual payment. Actual iPhone confirmation is required. Original content and release gates still apply.

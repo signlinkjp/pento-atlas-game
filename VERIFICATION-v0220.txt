@@ -1,0 +1,13 @@
+PENTO ATLAS v0.22.0 — verification
+PASS test_reveal_intro_v0220.py: offline opening, skip, auto-dismiss, reduced motion, no replay; 7,945 reference piece placements, 63,560 orientation comparisons, 7,945 shifted-position rejections; real mouse drag remains monochrome until drop; wrong placement mono; correct reference reveal; move/undo/remove/resume; mixed-board screenshot; mirrored alternative solution clear; time/heritage/normal isolation.
+PASS test_touch_v0210.py: in-place selection; raw drag pixel delta; per-piece outline; 201 result images decode; 16 representative clear dialogs offline.
+PASS test_touch_v0190.py: drag, touch, rollback, return, rotate/flip, undo, 1,986 reference solves; 27 viewport checks.
+PASS test_touch_v0200.py: 3-level lift/snap, touch cancellation, pinch, zoom reset, visible undo; 36 locale/viewport XL checks.
+PASS test_purchase.py: mocked native bridge; no preview bypass; fail closed; restore.
+PASS test_v0140.py: all flag and heritage reference solves, PRO gate, saves (mock), knowledge, offline, 9 locales.
+PASS test_flag_regression_v0140.py, test_bulk_assets.py, test_play_polish.py, test_new_flag_play.py: flag assets, master, medals, time, storage mock, offline and render regression.
+PASS test_locale_it.py, test_locale_pt.py: 176 literal translation keys, 216 entries parity, 13 views x 3 widths each; fixed stale privacy version translation.
+PASS test_content_gate.py: 195 countries, 975 flag boards, 18 heritage boards, 780 flag cards, 201 result assets and native bundle sync.
+PASS original flag/knowledge/heritage/result-image data, Swift purchase code, privacy manifest and app icon byte-identical to v0.21.0.
+PASS Swift syntax parse; no Apple SDK typecheck.
+LIMITATIONS: tests use Chromium and mocked storage/native bridge, not measured iPhone FPS or real WKWebView performance. Actual SDK build, signing, Apple purchase and upload not performed. Production release gates remain. Build 5 is a candidate only.
