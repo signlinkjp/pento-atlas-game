@@ -4,7 +4,7 @@ import shutil,os
 D=Path(__file__).resolve().parent
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'),args=['--no-sandbox']);p=b.new_page(viewport={'width':390,'height':844},reduced_motion='reduce');errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}})}''');p.set_content((D/'PENTO-ATLAS-v0.27.0.html').read_text());p.evaluate("setPreviewPro(true);setLanguage('ja')")
+ p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}})}''');p.set_content((D/'PENTO-ATLAS-v0.28.0.html').read_text());p.evaluate("setPreviewPro(true);setLanguage('ja')")
  for c in ['ES','MX','BT','VA']:
   p.evaluate(f"openGame(FLAGS.findIndex(f=>f.code==='{c}'),0,'normal')")
   assert p.locator('.guide .texture').count()>0

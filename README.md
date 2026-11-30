@@ -1,9 +1,9 @@
-# PENTO ATLAS v0.27.0 — 全195か国・内部TestFlight候補
+# PENTO ATLAS v0.28.0 — 全195か国・内部TestFlight候補
 
-世界195か国（国連加盟193か国＋オブザーバー2か国を基準）、国旗975盤面、国旗知育780カード、世界遺産6題材18盤面・6カード。通常／ヒントなし計1,986チャレンジ、別途TIME ATTACK 975盤面、MASTER解答収集。FREE30か国・150盤面、PROは195か国と世界遺産等。300円の非消耗型購入予定。9 UI言語、知育本文は日本語／英語のみ。
+世界195か国（国連加盟193か国＋オブザーバー2か国を基準）、国旗975盤面、国旗知育780カード、世界遺産6題材18盤面・6カード。通常／ヒントなし計1,986チャレンジ、別途TIME ATTACK 975盤面、MASTER解答収集。FREE30か国・150盤面・300チャレンジ、PROは195か国・975盤面・1,950チャレンジに世界遺産36を加えた全範囲。300円の非消耗型購入予定。9 UI言語、知育本文は日本語／英語のみ。
 
-- `PENTO-ATLAS-v0.27.0.html`：ブラウザプレビュー（開発用PRO切替）。過去版のプレビューも残している。
-- `ios/PentoAtlas.xcodeproj`：iOS SDKビルド用（Version 1.0.0 / Build 5、Bundle ID jp.signlink.PentoAtlas、Team TGBNH8WJV6・自動署名）。Apple側の実際の番号・識別子・商品登録未確認。購入解放はネイティブStoreKit経由、Web試用切替は入っていない。
+- `PENTO-ATLAS-v0.28.0.html`：ブラウザプレビュー（開発用PRO切替）。`python3 build_preview.py` で `index.html` と実行時スクリプトから再生成する。過去版プレビューは容量削減のため削除し、git履歴にのみ残す。
+- `ios/PentoAtlas.xcodeproj`：iOS SDKビルド用（Version 1.0.0 / Build 6、Bundle ID jp.signlink.PentoAtlas、Team TGBNH8WJV6・自動署名）。Apple側の実際の番号・識別子・商品登録未確認。購入解放はネイティブStoreKit 2経由（商品ID jp.signlink.PentoAtlas.pro）、Web試用切替は入っていない。
 - `python preflight_testflight.py`：195か国の完全性、148か国の旧データ保持、資産ハッシュ、iOS同期を検査する。`--browser` でブラウザ回帰。Macで `--unsigned-ios` を加えると署名なしSDKコンパイルを実行する。実行にはXcode/適切なSDKが必要。
 - `render_worldflags.py`：今回の47国の画像再生成用。TeX Live worldflags 2023-11-12、PyMuPDF、Pillowを使用。すでに素材は同梱しているためビルドにTeXや外部ダウンロードは不要。`bulk_import.py --require-all` は全60素材（旧13＋新47）の組込みを再現する。195国未満なら出力を更新せず停止。
 - 国旗素材は画像・参照配置の技術検査済み。全世界の最新公式図柄・縦横比・知育情報・利用規則の個別校閲は未完了。アフガニスタンは旧共和国の三色旗を明示。サウジアラビアの文字を含む旗の扱い等、正式配信前に文化的配慮を確認する。
@@ -62,3 +62,11 @@
 - ホーム以外のメイン画面の末尾にも戻るボタンを置き、難易度・PRO・プライバシー画面の旧来の重複ボタンを整理した。
 - 設定は「開いた元の画面」へ戻る。通常プレイから設定を開いても盤面・選択・Undo履歴を保持し、TIME ATTACK 中でも計測を継続する。情報・クリアなどのダイアログにも戻る（閉じる）と設定を追加し、ダイアログから設定を開いた場合は背後の画面へ戻る（ダイアログは再表示しない）。
 - 検証は9セクションの往復、設定・プライバシーの戻り先、難易度選択の起点、プレイの盤面とUndo保持、タイム継続、PRO・設定の入れ子、ダイアログの閉じ／設定、9言語×3幅×13画面。ヒント仕様・ゲーム内容・購入処理・全素材は変更なし。
+
+## v0.28.0 — 本番仕上げ（Pro境目・StoreKit 2・シェア・トレイの下スクロール・軽量化）
+- **PRO の境目を監査**：無料範囲は FREE 30か国（30×5難易度×2モード＝150盤面・300チャレンジ）、PRO は 195か国（975盤面・1,950チャレンジ）に世界遺産36を加えた全範囲。判定は `FREE_CODES` 1か所に集約し、`openGame` / `choose` / `resumeTarget` / `daily` / `startTime` / `startHeritage` / `master` / `time` / `heritage` の全入口で同じ判定を使う。購入取消で世界遺産・タイムアタック実行中のプレイも終了する。旧来の「108か国・540盤面・7言語」という未使用の告知文は削除した。
+- **StoreKit 2**：`jp.signlink.PentoAtlas.pro`（非消耗型）。`Product.products` の一時失敗に1回リトライし、購入直前に商品を再取得。Apple のローカライズ価格が取れるまで購入ボタンは無効。復元は `AppStore.sync()` 後に権利を再確認し、`Transaction.updates` / `currentEntitlements`（返金・取消・アップグレード除外）で状態を更新する。Sandbox 購入テストの手順は `STOREKIT-TEST.md`。
+- **シェア**：ホームとクリア結果（通常・ヒントなし・タイムアタック・世界遺産）にシェアボタンを追加。`navigator.share` が使える環境では「PENTO ATLAS」＋国名・難易度・首都・★・タイムを共有し、使えない環境ではクリップボードへコピー、それも失敗する場合は手動コピーを案内する。9 UI言語に対応。
+- **ピース一覧の下スクロール**：プレイ画面のトレイに ⤢/⤡ の展開ボタンを追加。展開すると高さを制限した縦スクロール領域になり、`touch-action: pan-y` と `-webkit-overflow-scrolling: touch` で iOS WebKit でも指でスクロールできる。一覧の下の案内文・状態表示からはページ自体もスクロールでき、トレイを下へスワイプしても「そこには置けません。」を出さない（従来はスクロールできずエラーだけが出た）。展開中もタップ選択→盤面タップで配置できる。
+- **軽量化**：`clear-art.js` の結果画像201枚を可逆再圧縮（5.30 MiB → 3.58 MiB、全枚ピクセル一致を検証）。アプリ同梱（`ios/PentoAtlas/Web` + アイコン）は 16.40 MiB → 14.69 MiB。リポジトリは旧プレビュー4版（49.2 MiB）、未使用の `generation/base-v0140`・`v0150`（8.7 MiB）、旧QAスクリーンショットを削除し、122.2 MiB → 42 MiB 程度。プレビューは `build_preview.py` で再生成する。
+- **検証**：`python3 preflight_testflight.py --browser`（既存18＋新規3スイート `test_share_v0280.py` / `test_tray_scroll_v0280.py` / `test_pro_boundary_v0280.py`）が全PASS。結果は `VERIFICATION-v0280.txt`。Xcode/Apple SDK コンパイル、iPhone 実機の WKWebView・シェアシート、Sandbox 実購入、TestFlight アップロードは未実施。

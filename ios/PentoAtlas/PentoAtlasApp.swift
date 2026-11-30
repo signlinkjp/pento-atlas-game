@@ -60,11 +60,24 @@ import StoreKit
             if current == revision && !Task.isCancelled { owned = entitled }
         }
         private func loadProduct() async {
-            do {
-                let products = try await Product.products(for: [Self.productID])
-                product = products.first(where: { $0.id == Self.productID && $0.type == .nonConsumable })
-                status = product == nil ? "unavailable" : "ready"
-            } catch { product = nil; status = "unavailable" }
+            // A cold TestFlight launch can reach StoreKit before the network is ready, so retry once and
+            // keep a product that was already resolved instead of dropping it on a later failure.
+            for attempt in 0..<2 {
+                if Task.isCancelled { return }
+                do {
+                    let products = try await Product.products(for: [Self.productID])
+                    if let match = products.first(where: { $0.id == Self.productID && $0.type == .nonConsumable }) {
+                        product = match
+                        // The buy button stays disabled until Apple returns a localized price.
+                        status = match.displayPrice.isEmpty ? "unavailable" : "ready"
+                        return
+                    }
+                    status = "unavailable"
+                } catch {
+                    status = "unavailable"
+                }
+                if attempt == 0 { try? await Task.sleep(nanoseconds: 700_000_000) }
+            }
         }
         private func request(_ action: String) {
             guard !busy, ["refresh", "buy", "restore"].contains(action) else { return }
@@ -78,10 +91,14 @@ import StoreKit
                 switch action {
                 case "refresh": await self.loadProduct()
                 case "restore":
-                    do { try await AppStore.sync(); await self.refreshEntitlement(); self.status = "restored" }
-                    catch { self.status = "error" }
+                    do {
+                        try await AppStore.sync()
+                        await self.refreshEntitlement()
+                        self.status = self.owned ? "owned" : "restored"
+                    } catch { self.status = "error" }
                 case "buy":
                     if self.owned { self.status = "owned"; return }
+                    if self.product == nil { await self.loadProduct() }
                     guard let product = self.product else { self.status = "unavailable"; return }
                     do {
                         switch try await product.purchase() {

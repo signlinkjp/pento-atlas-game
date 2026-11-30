@@ -1,0 +1,42 @@
+PENTO ATLAS v0.28.0 actual tests (Chromium headless shell / simulated storage, touch and mocked StoreKit bridge)
+
+本番仕上げ（Pro境目監査・StoreKit 2・シェア・ピース一覧の下スクロール・軽量化）
+
+1) コンテンツと iOS 契約
+PASS content integrity 195 countries / 975 flag boards / 780 flag cards / 18 heritage boards; 148 base countries unchanged; ios/PentoAtlas/Web の6ファイルがルートとバイト一致。
+PASS 201 bundled result assets（再圧縮後も同一ピクセル、デコード成功）。
+
+2) Pro の境目（test_pro_boundary_v0280.py）
+PASS FREE 30か国 / 150盤面 / 300チャレンジ（30×5×2）、PRO 195か国 / 975盤面 / 1,950チャレンジ、世界遺産36を加えて1,986。
+PASS canPlay・accessLabel が単一の FREE_CODES を参照し、FREE 30 / PRO 165 に一致。
+PASS ロック盤面への全入口（openGame / choose / resume / daily / startTime / startHeritage / master・time・heritage画面）がPRO案内で停止し、game/timeRun を残さない。
+PASS 途中再開がPRO国・世界遺産を出さない。デイリーはFREE 30か国からのみ。FREE中の10×6盤面クリアは MASTER解答を追加しない。
+PASS 購入取消で世界遺産・タイムアタックの実行中プレイが終了し一覧へ戻る。
+PASS 旧カタログ表記（108か国・540盤面・7言語など）がロケールデータとUIから消えている。
+
+3) StoreKit 2（ios/PentoAtlas/PentoAtlasApp.swift）
+PASS 商品ID jp.signlink.PentoAtlas.pro（非消耗型）、Product.products → purchase → AppStore.syncによる復元、Transaction.updates、currentEntitlements（返金・取消・isUpgraded除外）、finish、Ask to Buy(pending)、キャンセル、未検証結果のエラー扱い。
+PASS 商品取得の1回リトライと、購入直前の商品再取得。価格未取得の間は購入ボタンを無効化。
+PASS 復元後の状態（owned / restored）をJSへ通知。Webからは file:// のメインフレームのみ受け付ける。
+注意: Linux では swiftc -parse による構文検証のみ。Xcode でのコンパイル・Sandbox購入・TestFlight実機は未実施。
+
+4) シェア（test_share_v0280.py）
+PASS ホーム（ヒーロー内）とクリア結果ダイアログ（通常・ヒントなし・タイムアタック・世界遺産）にシェアボタン。9 UI言語すべてで訳文表示、レイアウト3幅。
+PASS navigator.share に title「PENTO ATLAS」と結果情報（国名・難易度・首都・★・タイム）を渡す。未対応環境はクリップボードへコピーし、失敗時は手動コピーを案内。共有キャンセル時はコピーもエラー表示もしない。
+
+5) ピース一覧のスクロール（test_tray_scroll_v0280.py）
+PASS プレイ画面のピース一覧に ⤢/⤡ の展開ボタン。展開時は max-height＋overflow-y:auto＋-webkit-overflow-scrolling:touch＋touch-action:pan-y で縦スクロールし、一覧の外の案内文ではページ自体が下スクロールする（375×667で実測）。
+PASS 展開中もタップ選択→盤面タップで配置できる。折りたたみ時は従来どおり全ピース表示・ドラッグ操作。
+PASS トレイを下へスワイプしても「そこには置けません。」を出さない（従来はエラー表示のみでスクロール不可）。
+PASS 9言語 × 3幅 × 展開/折りたたみで横あふれなし、トグルは常に画面内。
+
+6) 既存回帰（18スイート）
+PASS navigation / hint / v0250 / resume storage / release v0240 / bulk assets / v0140 / flag regression / purchase / locale it / locale pt / play polish / new flag play / touch v0190 / touch v0200 / touch v0210 / reveal intro / return v0230。
+PASS 1,986通りの参照解答、3,972通りの完成判定、201枚の結果画像デコード、9言語×3幅の主要画面。
+
+7) 軽量化
+- アプリ同梱（ios/PentoAtlas/Web + AppIcon）: 16.40 MiB → 14.69 MiB（clear-art.js のPNGを可逆再圧縮 5.30 MiB → 3.58 MiB、ピクセル一致を全201枚で検証）。
+- リポジトリ追跡ファイル: 122.2 MiB → 約42 MiB（旧プレビュー4版 49.2 MiB、未使用 generation/base-v0140・v0150 8.7 MiB、旧QAスクリーンショットを削除。履歴はgitに残る）。
+- ブラウザプレビュー単体: 15.7 MB → 13.9 MB。
+
+未実施（この環境では不可）: Xcode/Apple SDK でのコンパイル、iPhone実機・WKWebView でのタッチ/保存/シェアシート、Sandbox 実購入、TestFlight アップロード。

@@ -115,11 +115,8 @@ if args.require_all and len(imported)!=60:raise RuntimeError('not all 60 assets 
 assert records[:len(stable)]==stable and all(knowledge[k]==v for k,v in stableknowledge.items())
 writejs(D/'data-expanded.js','FLAGS',records);writejs(D/'knowledge.js','KNOWLEDGE',knowledge)
 # Current UI/locales are kept unchanged when adding new content.
-s=(D/'index.html').read_text()
-assert 'v0.18.0' in s
-for n in ['index.html','data-expanded.js','knowledge.js','locales.js','heritage.js']:shutil.copy2(D/n,D/'ios/PentoAtlas/Web'/n)
-for n in ['data-expanded.js','locales.js','knowledge.js','heritage.js']:
-    s=s.replace(f'<script src="{n}"></script>','<script>'+('const ATLAS_PREVIEW=true;\n' if n=='data-expanded.js' else '')+(D/n).read_text()+'</script>')
-(D/'PENTO-ATLAS-v0.18.0.html').write_text(s)
+for n in ['index.html','data-expanded.js','knowledge.js','locales.js','heritage.js','clear-art.js']:shutil.copy2(D/n,D/'ios/PentoAtlas/Web'/n)
+import build_preview
+build_preview.build(D)
 (D/'IMPORT-REPORT.json').write_text(json.dumps({'playable':len(records),'newly_imported':imported,'pending':sorted(set(rows)-set(imported)),'prepared_pending_layouts':300,'prepared_pending_cards':240},indent=2)+'\n')
 print('PASS runtime countries',len(records),'new',len(imported),'pending',60-len(imported),flush=True)

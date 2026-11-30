@@ -1,7 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 D=Path(__file__).parent
-s=(D/'PENTO-ATLAS-v0.27.0.html').read_text().replace('const ATLAS_PREVIEW=true;','')
+s=(D/'PENTO-ATLAS-v0.28.0.html').read_text().replace('const ATLAS_PREVIEW=true;','')
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM_PATH') or (__import__('shutil').which('chromium') or pw.chromium.executable_path),args=['--no-sandbox','--disable-dev-shm-usage']);p=b.new_page(viewport={'width':390,'height':844},reduced_motion='reduce');errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
  p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}});window.webkit={messageHandlers:{pentoPurchase:{postMessage:x=>{}}}};localStorage.setItem('pento-atlas-v1',JSON.stringify({wins:{'JP-0':true,'FR-1':true,'FR-2':false,'BAD':true},noHintWins:null,games:{'JP-0':[{o:99,at:[-2,9]}]},stamps:{JP:'2026-11-29T00:00:00Z',FR:'bad'},lang:'ja',size:'large',sound:false,pro:true}));}''')

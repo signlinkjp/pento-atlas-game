@@ -10,7 +10,7 @@ for n in ['index.html','data-expanded.js','locales.js','knowledge.js']:assert (D
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM_PATH') or (__import__('shutil').which('chromium')),args=['--no-sandbox']); c=b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce');c.set_offline(True);p=c.new_page();errors=[];req=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:req.append(r.url));p.on('dialog',lambda d:d.accept())
  p.evaluate('''()=>{const data={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v,removeItem:k=>delete data[k]}});localStorage.setItem('pento-atlas-v1',JSON.stringify({wins:{'FR-0':true},games:{},stamps:{FR:'2026-11-01T00:00:00Z'},lang:'ja',sound:false}))}''')
- p.set_content((D/'PENTO-ATLAS-v0.27.0.html').read_text().replace('<head>','<head><script>const EXPECTED_COUNTRIES='+str(__import__('json').loads((D/'IMPORT-REPORT.json').read_text())['playable'])+';</script>',1));assert p.evaluate("save.wins['FR-0']&&medalList().find(m=>m.id==='first').n===1&&!hasPro()")
+ p.set_content((D/'PENTO-ATLAS-v0.28.0.html').read_text().replace('<head>','<head><script>const EXPECTED_COUNTRIES='+str(__import__('json').loads((D/'IMPORT-REPORT.json').read_text())['playable'])+';</script>',1));assert p.evaluate("save.wins['FR-0']&&medalList().find(m=>m.id==='first').n===1&&!hasPro()")
  p.evaluate("goto('master')");assert p.locator('button[onclick="openGame(0,2,\'classic\')"]').count()==0
  solve="game.p.forEach(q=>{q.o=0;q.at=[Math.min(...q.pts.map(v=>v[0])),Math.min(...q.pts.map(v=>v[1]))]});win()"
  p.evaluate("openGame(0,2,'classic');"+solve+";document.querySelector('dialog').close()")

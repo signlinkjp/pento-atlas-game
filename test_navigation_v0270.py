@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 D=Path(__file__).parent
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM_PATH') or (__import__('shutil').which('chromium') or pw.chromium.executable_path),args=['--no-sandbox','--disable-dev-shm-usage']);c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce');c.set_offline(True);p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}})}''');p.set_content((D/'PENTO-ATLAS-v0.27.0.html').read_text());p.evaluate('save.sound=false;save.vibration=false;setPreviewPro(true);goto("home")')
+ p.evaluate('''()=>{const d={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>d[k]??null,setItem:(k,v)=>d[k]=v,removeItem:k=>delete d[k]}})}''');p.set_content((D/'PENTO-ATLAS-v0.28.0.html').read_text());p.evaluate('save.sound=false;save.vibration=false;setPreviewPro(true);goto("home")')
  assert p.locator('#lang').is_disabled() and p.locator('#settings-top').is_visible()
  for dest in ['flags','passport','atlas','quiz','medals','master','time','heritage','pro']:
   p.evaluate(f'goto("home");goto("{dest}")');assert p.locator('#lang').is_visible() and p.locator('#settings-top').is_visible();assert p.locator('.page-back-footer button').is_visible()

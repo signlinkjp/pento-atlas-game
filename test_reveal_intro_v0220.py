@@ -2,7 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import os,shutil
 D=Path(__file__).parent
-html=(D/'PENTO-ATLAS-v0.27.0.html').read_text()
+html=(D/'PENTO-ATLAS-v0.28.0.html').read_text()
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'),args=['--no-sandbox'])
  c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='no-preference');c.set_offline(True)
