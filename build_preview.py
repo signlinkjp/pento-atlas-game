@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 D = Path(__file__).resolve().parent
-VERSION = 'v0.28.0'
+VERSION = 'v0.29.0'
 SCRIPTS = ['data-expanded.js', 'locales.js', 'knowledge.js', 'heritage.js', 'clear-art.js']
 
 

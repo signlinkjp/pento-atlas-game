@@ -1,9 +1,9 @@
-# PENTO ATLAS v0.28.0 — 全195か国・内部TestFlight候補
+# PENTO ATLAS v0.29.0 — 全195か国・1.0.1（初級クリアで中級解放・PRO ¥200）
 
-世界195か国（国連加盟193か国＋オブザーバー2か国を基準）、国旗975盤面、国旗知育780カード、世界遺産6題材18盤面・6カード。通常／ヒントなし計1,986チャレンジ、別途TIME ATTACK 975盤面、MASTER解答収集。FREE30か国・150盤面・300チャレンジ、PROは195か国・975盤面・1,950チャレンジに世界遺産36を加えた全範囲。300円の非消耗型購入予定。9 UI言語、知育本文は日本語／英語のみ。
+世界195か国（国連加盟193か国＋オブザーバー2か国を基準）、国旗975盤面、国旗知育780カード、世界遺産6題材18盤面・6カード。通常／ヒントなし計1,986チャレンジ、別途TIME ATTACK 975盤面、MASTER解答収集。**初級**FREE30か国・150盤面・300チャレンジ、**中級**次の30か国・150盤面・300チャレンジ（初級150盤面を全クリアで無料解放）、**PRO**は残り135か国と世界遺産36・TIME ATTACK・MASTERの全範囲。買い切り200円。9 UI言語、知育本文は日本語／英語のみ。
 
-- `PENTO-ATLAS-v0.28.0.html`：ブラウザプレビュー（開発用PRO切替）。`python3 build_preview.py` で `index.html` と実行時スクリプトから再生成する。過去版プレビューは容量削減のため削除し、git履歴にのみ残す。
-- `ios/PentoAtlas.xcodeproj`：iOS SDKビルド用（Version 1.0.0 / Build 6、Bundle ID jp.signlink.PentoAtlas、Team TGBNH8WJV6・自動署名）。Apple側の実際の番号・識別子・商品登録未確認。購入解放はネイティブStoreKit 2経由（商品ID jp.signlink.PentoAtlas.pro）、Web試用切替は入っていない。
+- `PENTO-ATLAS-v0.29.0.html`：ブラウザプレビュー（開発用PRO切替）。`python3 build_preview.py` で `index.html` と実行時スクリプトから再生成する。過去版プレビューは容量削減のため削除し、git履歴にのみ残す。
+- `ios/PentoAtlas.xcodeproj`：iOS SDKビルド用（Version 1.0.1 / Build 7、Bundle ID jp.signlink.PentoAtlas、Team TGBNH8WJV6・自動署名）。Apple側の実際の番号・識別子・商品登録未確認。購入解放はネイティブStoreKit 2経由（商品ID jp.signlink.PentoAtlas.pro）、Web試用切替は入っていない。
 - `python preflight_testflight.py`：195か国の完全性、148か国の旧データ保持、資産ハッシュ、iOS同期を検査する。`--browser` でブラウザ回帰。Macで `--unsigned-ios` を加えると署名なしSDKコンパイルを実行する。実行にはXcode/適切なSDKが必要。
 - `render_worldflags.py`：今回の47国の画像再生成用。TeX Live worldflags 2023-11-12、PyMuPDF、Pillowを使用。すでに素材は同梱しているためビルドにTeXや外部ダウンロードは不要。`bulk_import.py --require-all` は全60素材（旧13＋新47）の組込みを再現する。195国未満なら出力を更新せず停止。
 - 国旗素材は画像・参照配置の技術検査済み。全世界の最新公式図柄・縦横比・知育情報・利用規則の個別校閲は未完了。アフガニスタンは旧共和国の三色旗を明示。サウジアラビアの文字を含む旗の扱い等、正式配信前に文化的配慮を確認する。

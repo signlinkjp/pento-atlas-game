@@ -1,7 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 D = Path(__file__).parent
-PAGE = D / 'PENTO-ATLAS-v0.28.0.html'
+PAGE = D / 'PENTO-ATLAS-v0.29.0.html'
 
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM_PATH') or (__import__('shutil').which('chromium') or pw.chromium.executable_path), args=['--no-sandbox', '--disable-dev-shm-usage'])

@@ -1,7 +1,7 @@
 # PENTO ATLAS — 次回TestFlight引き継ぎ
 
 ## 固定仕様
-- 配布候補: v0.28.0 / iOS Version 1.0.0 / Build 6（このリポジトリの project.pbxproj で確定。Apple側の未使用番号を要確認）。Bundle ID: jp.signlink.PentoAtlas（Apple登録との一致を確認）。
+- 配布候補: v0.29.0 / iOS Version 1.0.1 / Build 7（このリポジトリの project.pbxproj で確定。Apple側の未使用番号を要確認）。Bundle ID: jp.signlink.PentoAtlas（Apple登録との一致を確認）。
 - FREE30か国、PRO195か国、買い切り非消耗型の商品ID候補 jp.signlink.PentoAtlas.pro、300円予定。広告・ログインなし。実際のローカライズ済み価格はAppleから取得する。
 - 975国旗盤面、18世界遺産盤面、通常とヒントなし計1,986。国旗780カード＋世界遺産6カード。9 UI言語、知育本文日英。
 
@@ -76,6 +76,12 @@
 - ホーム以外の各メイン画面の上部に「戻る／設定」、末尾に戻る。ホームの戻るは無効、設定画面には設定ボタンを出さない。プレイ画面は専用ヘッダーに設定を追加しリセットは維持。
 - 設定は開いた元の画面へ戻る。プレイ中の盤面・選択・Undo保持、TIME ATTACK の計測継続。ダイアログにも戻る／設定を追加し、ダイアログから設定を開いた場合は背後の画面へ戻る。
 - 実機：各画面の上下の戻る・設定、プレイ中の設定復帰、タイムアタック計測、ダイアログからの設定、機内モード、セーフエリアでの表示を確認。
+
+## v0.29.0 — Build 7 で最優先に試すこと
+
+- 初級30か国（150盤面）→ 全クリアで中級30か国（プラトー: PL/AT/BE/RO/HU/BG/EE/LT/LU/MC/AM/YE/CI/GN/ML/TD/SL/GA/BO/SO/VN/FI/DK/NO/IS/BS/PW/TO/PK/RU）が無料解放されるか。未クリアで「中級」バッジ＋ロック、全クリアで解放。
+- PROは残り135か国・世界遺産・TIME ATTACK・MASTERのまま。PRO取消で中級のプレイが中断されないこと。
+- PRO価格 ¥200（App Store Connect の IAP 価格と一致）。
 
 ## v0.28.0 — Build 6 で最優先に試すこと
 - **PRO購入（Sandbox）**：PROページで価格が表示されるか（Appleのローカライズ価格）、購入→PRO解放、アプリ再起動後も解放が残るか、別端末の購入を「購入を復元」で取り戻せるか、キャンセル・Ask to Buy（保留）・返金後の取消で表示が戻るか。Apple側の商品 `jp.signlink.PentoAtlas.pro`（非消耗型）の登録が先に必要。実際の支払いは行わない。

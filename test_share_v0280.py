@@ -1,7 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 D = Path(__file__).parent
-PAGE = D / 'PENTO-ATLAS-v0.28.0.html'
+PAGE = D / 'PENTO-ATLAS-v0.29.0.html'
 LABELS = {'ja': 'シェア', 'en': 'Share', 'fr': 'Partager', 'es': 'Compartir', 'de': 'Teilen',
           'zh-Hans': '分享', 'ko': '공유', 'pt-BR': 'Compartilhar', 'it': 'Condividi'}
 VISITED = {'ja': 'か国訪問済み', 'en': 'countries visited', 'fr': 'pays visités', 'es': 'países visitados',
